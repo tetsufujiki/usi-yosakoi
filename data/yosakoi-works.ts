@@ -25,6 +25,14 @@ export type YosakoiWork = {
  */
 export const allYosakoiWorks: YosakoiWork[] = [
   {
+    id: "2026-rikadai-hitohira",
+    years: [2026],
+    teamId: "rikadai",
+    teamName: "東京理科大学Yosakoiソーラン部",
+    workTitle: "ひとひら",
+    youtubeId: "9d_sZ8Msfm4",
+  },
+  {
     id: "2026-hozuki-meguri",
     years: [2026],
     teamId: "hozuki",

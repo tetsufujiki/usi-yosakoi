@@ -10,6 +10,7 @@ export type YosakoiTeam = {
  * rejects unknown IDs and mismatched names to prevent spelling drift.
  */
 export const yosakoiTeams: YosakoiTeam[] = [
+  { id: "rikadai", name: "東京理科大学Yosakoiソーラン部" },
   { id: "hozuki", name: "兵庫教育大学 チーム鬼灯" },
   { id: "kotobukiza", name: "寿座" },
   { id: "chibako-fujin", name: "千葉工業大学 風神" },
