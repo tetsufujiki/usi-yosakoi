@@ -1,3 +1,4 @@
+import { verifyTurnstile } from "@/lib/turnstile";
 import { NextResponse } from "next/server";
 
 import {
@@ -27,6 +28,7 @@ type ContactPayload = {
   notes: string;
   website: string;
   startedAt: number;
+  turnstileToken: string;
 };
 
 function stringValue(value: unknown): string {
@@ -38,6 +40,7 @@ function parsePayload(value: unknown): ContactPayload | null {
 
   const body = value as Record<string, unknown>;
   return {
+    turnstileToken: stringValue(body.turnstileToken),
     teamName: stringValue(body.teamName),
     contactName: stringValue(body.contactName),
     email: stringValue(body.email),
@@ -228,6 +231,12 @@ export async function POST(request: Request) {
   if (isRateLimited(clientAddress(request), now)) {
     return json({ ok: false }, 429);
   }
+
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  if (!secret) return json({ ok: false, code: "verification_unavailable" }, 503);
+  const hosts = (process.env.TURNSTILE_ALLOWED_HOSTNAMES || "yosakoi.united-studio.com").split(",").map((host) => host.trim()).filter(Boolean);
+  const verification = await verifyTurnstile(payload.turnstileToken, secret, hosts);
+  if (verification !== "valid") return json({ ok: false, code: verification === "unavailable" ? "verification_unavailable" : "verification_failed" }, verification === "unavailable" ? 503 : 403);
 
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.CONTACT_FROM_EMAIL;

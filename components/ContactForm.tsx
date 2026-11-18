@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { TurnstileWidget } from "@/components/TurnstileWidget";
 import type { FormEvent } from "react";
 
 import {
@@ -20,6 +21,9 @@ function fieldValue(formData: FormData, name: string) {
 export function ContactForm() {
   const [errors, setErrors] = useState<ContactFieldErrors>({});
   const [status, setStatus] = useState<FormStatus>("idle");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const [turnstileReset, setTurnstileReset] = useState(0);
+  const [submissionMessage, setSubmissionMessage] = useState("");
   const startedAtRef = useRef(0);
   const successDialogRef = useRef<HTMLDialogElement>(null);
 
@@ -33,6 +37,8 @@ export function ContactForm() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (status === "submitting") return;
+    setSubmissionMessage("");
     const form = event.currentTarget;
     const formData = new FormData(form);
     const nextErrors: ContactFieldErrors = {};
@@ -90,6 +96,11 @@ export function ContactForm() {
       return;
     }
 
+    if (!turnstileToken) {
+      setSubmissionMessage("認証が完了してから、もう一度送信してください。");
+      setStatus("error");
+      return;
+    }
     setStatus("submitting");
 
     try {
@@ -109,15 +120,19 @@ export function ContactForm() {
           notes,
           website,
           startedAt: startedAtRef.current,
+          turnstileToken,
         }),
       });
 
       const result = (await response.json().catch(() => null)) as {
         ok?: boolean;
         fieldErrors?: ContactFieldErrors;
+        code?: string;
       } | null;
 
       if (!response.ok || !result?.ok) {
+        if (result?.code === "verification_failed") setSubmissionMessage("認証を再確認して、もう一度送信してください。");
+        if (result?.code === "verification_unavailable") setSubmissionMessage("現在認証を確認できません。時間をおいて再度お試しください。");
         if (result?.fieldErrors) setErrors(result.fieldErrors);
         setStatus("error");
         return;
@@ -129,6 +144,9 @@ export function ContactForm() {
       setStatus("success");
     } catch {
       setStatus("error");
+    } finally {
+      setTurnstileToken("");
+      setTurnstileReset((value) => value + 1);
     }
   }
 
@@ -290,7 +308,8 @@ export function ContactForm() {
           料金の確認のみを目的としたお問い合わせや、相見積もりを主な目的とするお問い合わせにつきましては、
           回答を控えさせていただく場合がございます。
         </p>
-        <button type="submit" disabled={status === "submitting"}>
+        <TurnstileWidget onTokenChange={setTurnstileToken} resetSignal={turnstileReset} />
+        <button type="submit" disabled={status === "submitting" || !turnstileToken}>
           <span className="contact-form__submit-label">
             {status === "submitting"
               ? "送信中です"
@@ -306,7 +325,7 @@ export function ContactForm() {
           {status === "error" ? (
             <div className="contact-form__message" role="alert">
               <p>送信できませんでした。</p>
-              <p>時間をおいて、もう一度お試しください。</p>
+              <p>{submissionMessage || "時間をおいて、もう一度お試しください。"}</p>
             </div>
           ) : null}
         </div>

@@ -5390,3 +5390,6 @@ button.text-link {
 .studio .studio-contact-motion-page .studio-contact__note dd { color: #222; }
 
 .studio-contact-motion-page .contact-form { background: transparent; }
+
+.contact-turnstile { width: 100%; min-width: 0; margin-block: 20px; }
+.contact-turnstile > div { max-width: 100%; }
