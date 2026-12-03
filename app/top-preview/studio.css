@@ -9,9 +9,9 @@ body:has(.studio)::before { content: none; }
 .studio :focus-visible { outline: 3px solid var(--red); outline-offset: 5px; }
 .studio ::selection { background: var(--red); color: #fff; }
 .studio-header { display: flex; align-items: center; justify-content: space-between; padding: 24px var(--pad); border-bottom: 1px solid #111; gap: 24px; }
-.studio-brand { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 800; line-height: 1.1; letter-spacing: .035em; }
+.studio-brand { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; line-height: 1; letter-spacing: .3em; }
 .studio-brand img { width: 34px; height: 34px; }
-.studio-brand small { display: block; margin-top: 7px; font-size: 10px; letter-spacing: .12em; font-weight: 400; }
+.studio-brand small { display: block; margin-top: 7px; font-size: 10px; letter-spacing: .08em; font-weight: 400; }
 .studio-header nav { display: flex; gap: 38px; font-size: 12px; font-weight: 700; }
 .studio-header nav a { display: flex; gap: 18px; align-items: center; }
 .studio-header nav span { font-size: 19px; }
@@ -253,7 +253,8 @@ body:has(.studio)::before { content: none; }
 .studio-invitation > div:last-child > p { font-size: 16px; line-height: 2.1; margin-bottom: 25px; }
 .studio-end { padding: 50px var(--pad) 25px; background: #101010; color: #fff; display: grid; grid-template-columns: 1fr 1fr; gap: 45px; }
 .studio-end__brand > a { font-size: 20px; font-weight: 600; letter-spacing: .03em; }
-.studio-end__brand > a > span { margin-left: 12px; }
+.studio-end__brand > a > span[aria-hidden] { margin-left: 12px; }
+.studio-end__wordmark { letter-spacing: .3em; }
 .studio-end__brand p { font-size: 13px; color: #bbb; margin-top: 10px; }
 .studio-end > nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 25px; }
 .studio-end > nav > a { display: block; padding: 14px 0; font-size: 14px; border-bottom: 1px solid #555; }
@@ -534,3 +535,7 @@ body:has(.studio)::before { content: none; }
 }
 
 .mark-orbit--background .mark-orbit__card { grid-template-rows: minmax(0, 1fr); }
+
+@media (max-width: 360px) {
+  .studio-brand, .studio-end__wordmark { letter-spacing: .2em; }
+}

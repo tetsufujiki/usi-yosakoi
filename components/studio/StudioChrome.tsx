@@ -1,11 +1,18 @@
+import { Noto_Sans_JP } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
+
+const brandFont = Noto_Sans_JP({
+  weight: ["400", "600"],
+  display: "swap",
+  preload: false,
+});
 
 export function StudioHeader({ home = false }: { home?: boolean }) {
   return <header id="top" className="studio-header">
     <a href={home ? "#top" : "/"} className="studio-brand" aria-label="UNITED STUDIO トップ">
       <Image src="/usi_1024.png" alt="USI" width={38} height={38} unoptimized priority />
-      <span>UNITED STUDIO INC.<small>よさこい演舞音楽制作</small></span>
+      <span className={brandFont.className}><span lang="en">UNITED STUDIO INC</span><small>よさこい演舞音楽制作</small></span>
     </a>
     <nav aria-label="メインナビゲーション">
       <a href={home ? "#works" : "/#works"}>作品を聴く <span aria-hidden="true">↗</span></a>
@@ -17,7 +24,7 @@ export function StudioHeader({ home = false }: { home?: boolean }) {
 
 export function StudioFooter({ home = false }: { home?: boolean }) {
   return <footer className="studio-end">
-    <div className="studio-end__brand"><Link href="https://united-studio.com">UNITED STUDIO INC. <span aria-hidden="true">↗</span></Link><p>よさこい演舞音楽制作</p></div>
+    <div className="studio-end__brand"><Link href="https://united-studio.com" className={brandFont.className}><span className="studio-end__wordmark" lang="en">UNITED STUDIO INC</span> <span aria-hidden="true">↗</span></Link><p>よさこい演舞音楽制作</p></div>
     <nav aria-label="フッターナビゲーション">
       <a href={home ? "#works" : "/#works"}>作品を聴く</a>
       <a href={home ? "#kokushi" : "/#kokushi"}>チームとの歩み</a>
