@@ -31,6 +31,6 @@ export function StudioFooter({ home = false }: { home?: boolean }) {
       <Link href="/process">制作について</Link>
       <Link href="/contact">制作の相談</Link>
     </nav>
-    <div className="studio-end__bottom"><small>© UNITED STUDIO INC.</small><a href={home ? "#top" : "/"}>トップへ ↑</a></div>
+    <div className="studio-end__bottom"><small>ユナイテッドスタジオ株式会社</small><a href={home ? "#top" : "/"}>トップへ ↑</a></div>
   </footer>;
 }
