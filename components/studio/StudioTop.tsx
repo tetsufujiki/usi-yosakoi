@@ -26,7 +26,7 @@ export function StudioTop({ archive, children }: { archive: StageArchive; childr
         </section>
 
         <section id="works" className="studio-archive" aria-label="年度とチームから作品を選ぶ">
-          <ArchiveBrowser archive={archive} showSearch collapsibleSearch syncUrl />
+          <ArchiveBrowser archive={archive} initialYear="all" showSearch collapsibleSearch syncUrl />
           <div className="studio-archive__foot"><span>{archive.oldestYear}—{archive.newestYear} / {archive.workCount} WORKS</span></div>
           <div className="studio-archive__credit"><p>その年の演舞を撮影していただいたYouTube映像の中から、音声が聞き取りやすいものを使用させていただいております。</p><p>撮影してくださったカメラマンの皆さま、いつも本当にありがとうございます。</p></div>
         </section>
