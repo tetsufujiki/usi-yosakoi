@@ -1,6 +1,7 @@
 import { Noto_Sans_JP } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
+import { StudioCopyright } from "./StudioCopyright";
 
 const brandFont = Noto_Sans_JP({
   weight: ["400", "600"],
@@ -23,6 +24,8 @@ export function StudioHeader({ home = false }: { home?: boolean }) {
 }
 
 export function StudioFooter({ home = false }: { home?: boolean }) {
+  const copyrightYear = new Intl.DateTimeFormat("en", { timeZone: "Asia/Tokyo", year: "numeric" }).format();
+
   return <footer className="studio-end">
     <div className="studio-end__brand"><Link href="https://united-studio.com" className={brandFont.className}><span className="studio-end__wordmark" lang="en">UNITED STUDIO INC</span> <span aria-hidden="true">↗</span></Link><p>よさこい演舞音楽制作</p></div>
     <nav aria-label="フッターナビゲーション">
@@ -31,6 +34,6 @@ export function StudioFooter({ home = false }: { home?: boolean }) {
       <Link href="/process">制作について</Link>
       <Link href="/contact">制作の相談</Link>
     </nav>
-    <div className="studio-end__bottom"><small>ユナイテッドスタジオ株式会社</small><a href={home ? "#top" : "/"}>トップへ ↑</a></div>
+    <div className="studio-end__bottom"><StudioCopyright initialYear={copyrightYear} /><a href={home ? "#top" : "/"}>トップへ ↑</a></div>
   </footer>;
 }
