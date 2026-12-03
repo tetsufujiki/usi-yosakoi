@@ -11,7 +11,7 @@ body:has(.studio)::before { content: none; }
 .studio-header { display: flex; align-items: center; justify-content: space-between; padding: 24px var(--pad); border-bottom: 1px solid #111; gap: 24px; }
 .studio-brand { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600; line-height: 1; letter-spacing: .3em; }
 .studio-brand img { width: 34px; height: 34px; }
-.studio-brand small { display: block; margin-top: 7px; font-size: .75rem; letter-spacing: .08em; font-weight: 400; }
+.studio-brand small { display: block; margin-top: 7px; font-size: .75rem; letter-spacing: .08em; font-weight: 400; line-height: 1; color: #58616A; }
 .studio-header nav { display: flex; gap: 38px; font-size: 12px; font-weight: 700; }
 .studio-header nav a { display: flex; gap: 18px; align-items: center; }
 .studio-header nav span { font-size: 19px; }
