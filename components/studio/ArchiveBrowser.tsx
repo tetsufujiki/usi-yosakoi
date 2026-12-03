@@ -8,7 +8,7 @@ import { findTeamMark } from "@/lib/team-marks";
 import type { StageArchive } from "@/lib/year-archive";
 import { STUDIO_ARCHIVE_EVENT } from "@/lib/studio-navigation";
 
-const PAGE_SIZE = 12;
+const PAGE_SIZE = 16;
 
 export function ArchiveBrowser({ archive, initialYear, initialTeam = "all", initialQuery = "", showSearch = false, collapsibleSearch = false, syncUrl = false }: {
   archive: StageArchive; initialYear?: string; initialTeam?: string; initialQuery?: string; showSearch?: boolean; collapsibleSearch?: boolean; syncUrl?: boolean;
@@ -106,6 +106,16 @@ export function ArchiveBrowser({ archive, initialYear, initialTeam = "all", init
   const queueIds = matched.filter((work) => work.youtubeId).map((work) => work.id);
   const selectedTeam = teams.find((team) => team.id === filters.team);
   const teamLabel = selectedTeam?.label ?? "全チーム";
+  const visibleWorks = matched.slice(0, visibleLimit);
+  const groupByYear = filters.year === "all" && filters.team === "all";
+  const yearGroups = new Map<number, typeof visibleWorks>();
+  if (groupByYear) {
+    for (const work of visibleWorks) {
+      const group = yearGroups.get(work.archiveYear) ?? [];
+      group.push(work);
+      yearGroups.set(work.archiveYear, group);
+    }
+  }
   const reset = () => setFilters({ year: "all", team: "all", query: "", limit: PAGE_SIZE });
 
   const searchVisible = !collapsibleSearch || searchOpen || Boolean(filters.query);
@@ -145,9 +155,16 @@ export function ArchiveBrowser({ archive, initialYear, initialTeam = "all", init
           {selectedTeam.mark ? <TeamMark mark={selectedTeam.mark} size={160} className="studio-discography__mark" /> : null}
           <div><p>チームと重ねた、演舞の記録</p><h2>{selectedTeam.label}</h2></div>
         </div> : null}
-        <ul className={`studio-work-grid ${selectedTeam ? "studio-work-grid--tracks" : ""}`} aria-label="絞り込んだ作品">
-          {matched.slice(0, visibleLimit).map((work) => <li key={work.id}><SoundCard work={work} queueIds={queueIds} compact={Boolean(selectedTeam)} /></li>)}
-        </ul>
+        {groupByYear ? <div className="studio-library-years">
+          {[...yearGroups].map(([year, works]) => <section key={year} className="studio-library-year" aria-label={`${year}年度`}>
+            <h3>{year}</h3>
+            <ul className="studio-work-grid">
+              {works.map((work) => <li key={work.id}><SoundCard work={work} queueIds={queueIds} /></li>)}
+            </ul>
+          </section>)}
+        </div> : <ul className={`studio-work-grid ${selectedTeam ? "studio-work-grid--tracks" : ""}`} aria-label="絞り込んだ作品">
+          {visibleWorks.map((work) => <li key={work.id}><SoundCard work={work} queueIds={queueIds} compact={Boolean(selectedTeam)} /></li>)}
+        </ul>}
         {matched.length > visibleLimit ? <button type="button" className="archive-more" onClick={() => setFilters((current) => ({ ...current, limit: current.limit + PAGE_SIZE }))}>続きを見る <span>{Math.min(filters.limit, matched.length)} / {matched.length}</span><span aria-hidden="true">↓</span></button> : null}
       </> : <div className="archive-empty" role="status">
         <p>{filters.query ? "条件に合う作品が見つかりませんでした。" : `${filters.year}年の「${teamLabel}」の作品はありません。`}</p>

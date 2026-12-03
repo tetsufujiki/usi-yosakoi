@@ -103,13 +103,14 @@ body:has(.studio)::before { content: none; }
 .studio-track__play { display: grid; place-items: center; width: 33px; height: 33px; border: 1px solid #777; border-radius: 50%; font-size: 11px; padding-left: 2px; }
 .studio-track:hover .studio-track__play, .studio-track[data-active] .studio-track__play { background: #111; border-color: #111; color: #fff; }
 .studio-work-grid--tracks > li:first-child .studio-track__year { color: var(--red); }
-.studio-work { display: block; width: 100%; background: none; padding: 0; border: 0; text-align: left; }
-.studio-work__art { background: #fff; border: 1px solid #d4d4d4; aspect-ratio: 1; position: relative; display: grid; place-items: center; overflow: hidden; }
+.studio-work { display: flex; flex-direction: column; width: 100%; height: 100%; background: #fff; padding: 0; border: 1px solid #dcdfe1; text-align: left; }
+.studio button.studio-work { border-radius: 6px; overflow: hidden; }
+.studio-work__art { width: 100%; flex-shrink: 0; background: #fff; border-bottom: 1px solid #f0f0f0; aspect-ratio: 1; position: relative; display: grid; place-items: center; overflow: hidden; }
 .studio-work__art img { width: 88%; height: 88%; object-fit: contain; transition: transform .25s; }
 .studio-work__listen { position: absolute; bottom: 0; right: 0; background: #111; color: #fff; font-size: 10px; font-weight: 600; padding: 9px 12px; }
 .studio-work:hover .studio-work__listen, .studio-work[data-active] .studio-work__listen { background: var(--red); }
 .studio-work:hover .studio-work__art img { transform: translateY(-4px); }
-.studio-work__caption { display: flex; flex-direction: column; gap: 5px; padding-top: 14px; }
+.studio-work__caption { display: flex; flex: 1; flex-direction: column; width: 100%; gap: 5px; padding: 14px 10px 16px; background: #f8f8f8; }
 .studio-work__team { font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
 .studio-work__title { font-size: 12px; color: #555; }
 .studio-work__year { display: flex; justify-content: space-between; align-items: center; font-size: 31px; font-weight: 400; line-height: 1.15; letter-spacing: -.025em; font-variant-numeric: tabular-nums; margin-bottom: 5px; }
@@ -178,7 +179,7 @@ body:has(.studio)::before { content: none; }
   .studio-track__year { font-size: 26px; }
   .studio-track__title { font-size: 13px; }
   .studio-track__play { width: 29px; height: 29px; font-size: 10px; }
-  .studio-work__caption { padding-top: 10px; gap: 3px 4px; }
+  .studio-work__caption { padding: 10px 8px 13px; gap: 3px 4px; }
   .studio-work__team { font-size: 12px; }
   .studio-work__title { font-size: 11px; }
   .studio-work__year { font-size: 26px; }
@@ -510,15 +511,16 @@ body:has(.studio)::before { content: none; }
 .studio-work__caption { gap: 7px; }
 .studio-work__year { font-size: 15px; line-height: 1.5; margin-bottom: 0; letter-spacing: .02em; color: #555; }
 .studio-work__year > span { font-size: 18px; }
-.studio-work__team { font-size: 15px; font-weight: 500; line-height: 1.6; }
-.studio-work__title { font-size: 19px; font-weight: 600; line-height: 1.65; color: #111; overflow-wrap: anywhere; font-feature-settings: normal; letter-spacing: .02em; }
+.studio-work__team { font-size: 14px; font-weight: 400; line-height: 1.6; color: #626262; }
+.studio-work__title { font-size: 19px; font-weight: 500; line-height: 1.65; color: #292929; overflow-wrap: anywhere; font-feature-settings: normal; letter-spacing: .02em; }
 .studio-track__year { font-size: 16px; line-height: 1.6; letter-spacing: .02em; }
 .studio-track__title { font-size: 19px; font-weight: 600; line-height: 1.7; overflow-wrap: anywhere; font-feature-settings: normal; }
 @media (max-width: 639px) {
   .filter-row__body { padding-inline: 0; }
   .filter-row__arrows { display: none; }
   .studio-work__caption { gap: 6px; }
-  .studio-work__year, .studio-work__team { font-size: 14px; }
+  .studio-work__year { font-size: 14px; }
+  .studio-work__team { font-size: 13px; }
   .studio-work__title { font-size: 17px; line-height: 1.7; }
   .studio-track__year { font-size: 14px; }
   .studio-track__title { font-size: 17px; }
@@ -538,4 +540,34 @@ body:has(.studio)::before { content: none; }
 
 @media (max-width: 360px) {
   .studio-brand, .studio-end__wordmark { letter-spacing: .2em; }
+}
+
+.studio-library-year {
+  padding: clamp(18px, 3vw, 32px);
+  border-top: 1px solid #e9e9e9;
+}
+
+.studio-library-year:nth-child(3n + 2) {
+  background: #f3f1ee;
+}
+
+.studio-library-year:nth-child(3n) {
+  background: #f2f6f8;
+}
+
+.studio-library-year h3 {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 24px);
+  margin: 0 0 22px;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.studio-library-year h3::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid #d7dce0;
 }
