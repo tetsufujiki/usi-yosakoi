@@ -144,10 +144,6 @@ function isRateLimited(address: string, now: number): boolean {
   return false;
 }
 
-function safeSubjectPart(value: string): string {
-  return value.replace(/[\r\n]+/g, " ").slice(0, 100);
-}
-
 function optionalValue(value: string): string {
   return value || "未入力";
 }
@@ -255,7 +251,7 @@ export async function POST(request: Request) {
   const subject = await notificationSubject({
     site: "yosakoi", email: payload.email,
     content: [payload.teamName, payload.message, payload.notes].join("\n"),
-    subject: `【よさこい楽曲制作 お問い合わせ】${safeSubjectPart(payload.teamName)}｜${safeSubjectPart(payload.contactName)}`,
+      subject: "【United Studio お問い合わせ】",
     text,
   });
   if (subject === null) return json({ ok: true });
