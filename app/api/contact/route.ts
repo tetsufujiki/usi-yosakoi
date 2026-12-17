@@ -1,3 +1,4 @@
+import { notificationSubject } from "@/lib/contact-guard";
 import { verifyTurnstile } from "@/lib/turnstile";
 import { NextResponse } from "next/server";
 
@@ -250,6 +251,15 @@ export async function POST(request: Request) {
     return json({ ok: false }, 503);
   }
 
+  const text = formatEmailBody(payload, new Date(now), `${requestUrl.origin}/contact`);
+  const subject = await notificationSubject({
+    site: "yosakoi", email: payload.email,
+    content: [payload.teamName, payload.message, payload.notes].join("\n"),
+    subject: `【よさこい楽曲制作 お問い合わせ】${safeSubjectPart(payload.teamName)}｜${safeSubjectPart(payload.contactName)}`,
+    text,
+  });
+  if (subject === null) return json({ ok: true });
+
   let response: Response;
   try {
     response = await fetch("https://api.resend.com/emails", {
@@ -262,12 +272,8 @@ export async function POST(request: Request) {
         from,
         to: [to],
         reply_to: payload.email,
-        subject: `【よさこい楽曲制作 お問い合わせ】${safeSubjectPart(payload.teamName)}｜${safeSubjectPart(payload.contactName)}`,
-        text: formatEmailBody(
-          payload,
-          new Date(now),
-          `${requestUrl.origin}/contact`,
-        ),
+        subject,
+        text,
       }),
     });
   } catch {

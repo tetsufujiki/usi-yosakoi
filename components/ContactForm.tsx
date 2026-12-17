@@ -308,6 +308,7 @@ export function ContactForm() {
           料金の確認のみを目的としたお問い合わせや、相見積もりを主な目的とするお問い合わせにつきましては、
           回答を控えさせていただく場合がございます。
         </p>
+        <p>営業・勧誘・広告宣伝を目的とした本フォームのご利用は固くお断りいたします。</p>
         <TurnstileWidget onTokenChange={setTurnstileToken} resetSignal={turnstileReset} />
         <button type="submit" disabled={status === "submitting" || !turnstileToken}>
           <span className="contact-form__submit-label">
