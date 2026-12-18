@@ -1,8 +1,5 @@
-// @ts-expect-error Node's native TypeScript runner requires explicit .ts extensions.
 import { yosakoiTeams } from "../data/yosakoi-teams.ts";
-// @ts-expect-error Node's native TypeScript runner requires explicit .ts extensions.
 import { allYosakoiWorks, isPublishedYosakoiWork } from "../data/yosakoi-works.ts";
-// @ts-expect-error Node's native TypeScript runner requires explicit .ts extensions.
 import { featuredWorks as publicFeaturedWorks, yosakoiWorks as publicYosakoiWorks } from "../data/yosakoi-works.ts";
 
 const minimumYear = 2008;
