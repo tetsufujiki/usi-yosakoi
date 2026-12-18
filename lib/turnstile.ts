@@ -13,6 +13,7 @@ export async function verifyTurnstile(
       body: JSON.stringify({ secret, response: token }),
       signal: AbortSignal.timeout(10000),
       cache: "no-store",
+      redirect: "manual",
     });
     if (!response.ok) return "unavailable";
     const result = await response.json();

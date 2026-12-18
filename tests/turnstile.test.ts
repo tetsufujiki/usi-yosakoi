@@ -5,6 +5,9 @@ import { verifyTurnstile } from '../lib/turnstile.ts';
 const host = 'yosakoi.united-studio.com';
 const reply = (value: unknown): typeof fetch => async (_url, options) => {
   assert.equal(String(_url), 'https://challenges.cloudflare.com/turnstile/v0/siteverify');
+  assert.equal(options?.redirect, 'manual');
+  assert.equal(options?.method, 'POST');
+  assert.equal(options?.cache, 'no-store');
   assert.deepEqual(JSON.parse(String(options?.body)), { secret: 'test-secret', response: 'token' });
   return Response.json(value);
 };

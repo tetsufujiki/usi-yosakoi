@@ -89,8 +89,7 @@ type PrivateStore = {
   put(key: string, value: string, options: { expirationTtl: number }): Promise<void>
 }
 
-export async function notificationSubject(inquiry: Inquiry, store?: PrivateStore): Promise<string | null> {
-  const mode = process.env.CONTACT_GUARD_MODE
+export async function notificationSubject(inquiry: Inquiry, store?: PrivateStore, mode = process.env.CONTACT_GUARD_MODE): Promise<string | null> {
   if (mode === "off") return inquiry.subject
   let decision
   try {

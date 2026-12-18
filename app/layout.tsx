@@ -72,8 +72,8 @@ export default function RootLayout({
       <body>
         <Script id="usi-analytics-policy" strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: journeyScript("yosakoi.united-studio.com", "yosakoi",
-            process.env.NODE_ENV === "production" && process.env.VERCEL_ENV === "production") }} />
-        <SiteAnalytics />
+            process.env.NODE_ENV === "production" && (process.env.USI_STAGE ?? process.env.VERCEL_ENV) === "production") }} />
+        {(process.env.USI_STAGE ?? process.env.VERCEL_ENV) === "production" && <SiteAnalytics />}
         <a className="skip-link" href="#main-content">
           本文へ移動
         </a>
