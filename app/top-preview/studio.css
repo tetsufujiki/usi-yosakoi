@@ -13,8 +13,6 @@ body:has(.studio)::before { content: none; }
 .studio-brand img { width: 34px; height: 34px; }
 .studio-brand small { display: block; margin-top: 7px; font-size: .75rem; letter-spacing: .08em; font-weight: 400; line-height: 1; color: #58616A; }
 .studio-header nav { display: flex; gap: 38px; font-size: 12px; font-weight: 700; }
-.studio-header nav a { display: flex; gap: 18px; align-items: center; }
-.studio-header nav span { font-size: 19px; }
 /* The marks become a full-width, tangible revolving collection. */
 .studio-hero { display: block; position: relative; }
 .studio-hero__copy { position: absolute; top: 24px; left: var(--pad); right: var(--pad); z-index: 1; color: #fff; pointer-events: none; }
@@ -114,7 +112,6 @@ body:has(.studio)::before { content: none; }
 .studio-work__team { font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
 .studio-work__title { font-size: 12px; color: #555; }
 .studio-work__year { display: flex; justify-content: space-between; align-items: center; font-size: 31px; font-weight: 400; line-height: 1.15; letter-spacing: -.025em; font-variant-numeric: tabular-nums; margin-bottom: 5px; }
-.studio-work__year > span { font-size: 22px; }
 .studio-work__nameplate { padding: 25px; font-size: clamp(18px, 2vw, 30px); font-weight: 800; text-align: center; }
 .studio-archive__foot { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-top: 45px; font-size: 10px; }
 .studio-archive__foot > span { letter-spacing: .07em; }
@@ -127,8 +124,7 @@ body:has(.studio)::before { content: none; }
   .studio-brand { font-size: 11px; gap: 9px; }
   .studio-brand small { margin-top: 5px; }
   .studio-brand img { width: 28px; height: 28px; }
-  .studio-header nav { gap: 0; font-size: 10px; }
-  .studio-header nav a { gap: 8px; }
+  .studio-header nav { gap: 18px; font-size: 10px; }
   .studio-header nav a:last-child { display: none; }
   .studio-hero__copy { position: static; padding: 30px var(--pad) 32px; display: block; color: #111; pointer-events: auto; border-bottom: 1px solid #ddd; }
   .studio-hero__sound { color: var(--red); }
@@ -197,7 +193,6 @@ body:has(.studio)::before { content: none; }
 .studio-section-kicker > :last-child { font-family: "Helvetica Neue", sans-serif; font-size: 12px; letter-spacing: .06em; }
 .studio-section-kicker h2 { font: inherit; }
 .studio-editorial-link { display: flex; align-items: center; justify-content: space-between; gap: 40px; width: fit-content; max-width: 100%; padding: 12px 0; border-bottom: 1px solid currentColor; font-size: 15px; line-height: 1.6; }
-.studio-editorial-link > span { font-size: 23px; }
 .studio-note { font-size: 13px !important; line-height: 1.9 !important; color: #666; }
 .studio-journey { margin-top: 55px; scroll-margin-top: 0; }
 .studio-journey__opening { padding: 60px var(--pad) 48px; background: #101010; color: #fff; }
@@ -237,7 +232,7 @@ body:has(.studio)::before { content: none; }
 .studio-journey__works h3 { font-size: 16px; font-weight: 500; margin: 0 0 22px; }
 .studio-journey__return { margin-inline: var(--pad); display: grid; grid-template-columns: 1fr 1fr; gap: 35px; border-top: 1px solid #111; padding: 22px 0 60px; }
 .studio-journey__return button { border: 0; background: none; display: flex; align-items: center; justify-content: space-between; gap: 25px; text-align: left; padding: 10px 0; font-size: 15px; }
-.studio-journey__return button > span { color: #b51319; font-size: 23px; }
+.studio-journey__return button > span { color: #b51319; font-size: 15px; }
 .studio-approach { background: #f3f3f3; padding: 65px var(--pad) 70px; }
 .studio-approach .studio-section-kicker { border-color: #aaa; }
 .studio-approach__intro { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 70px; padding: 48px 0 55px; }
@@ -254,7 +249,6 @@ body:has(.studio)::before { content: none; }
 .studio-invitation > div:last-child > p { font-size: 16px; line-height: 2.1; margin-bottom: 25px; }
 .studio-end { padding: 50px var(--pad) 25px; background: #101010; color: #fff; display: grid; grid-template-columns: 1fr 1fr; gap: 45px; }
 .studio-end__brand > a { font-size: 20px; font-weight: 600; letter-spacing: .03em; }
-.studio-end__brand > a > span[aria-hidden] { margin-left: 12px; }
 .studio-end__wordmark { letter-spacing: .3em; }
 .studio-end__brand p { font-size: 13px; color: #bbb; margin-top: 10px; }
 .studio-end > nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 25px; }
@@ -305,7 +299,7 @@ body:has(.studio)::before { content: none; }
 .studio .contact-field > small { color: #b51319; font-size: 12px; }
 .studio .contact-form__submit { background: none; border-top: 1px solid #aaa; padding: 25px 0 0; margin-top: 30px; }
 .studio .contact-form__submit > p, .studio .contact-form__status p { color: #444; font-size: 13px; line-height: 1.9; }
-.studio .contact-form__submit button { color: #fff; background: #111; border: 1px solid #111; border-radius: 0; padding: 15px 22px; width: 100%; font-size: 15px; margin-top: 22px; }
+.studio .contact-form__submit button { justify-content: center; color: #fff; background: #111; border: 1px solid #111; border-radius: 0; padding: 15px 22px; width: 100%; font-size: 15px; margin-top: 22px; }
 .studio .contact-form__submit button:hover:not(:disabled) { color: #fff; background: #333; border-color: #333; }
 .studio .contact-form__submit .contact-form__message p:first-child { color: #111; }
 .studio-search { max-width: 600px; margin-bottom: 32px; }
@@ -510,7 +504,6 @@ body:has(.studio)::before { content: none; }
 .filter-row__accessible-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .studio-work__caption { gap: 7px; }
 .studio-work__year { font-size: 15px; line-height: 1.5; margin-bottom: 0; letter-spacing: .02em; color: #555; }
-.studio-work__year > span { font-size: 18px; }
 .studio-work__team { font-size: 14px; font-weight: 400; line-height: 1.6; color: #626262; }
 .studio-work__title { font-size: 19px; font-weight: 500; line-height: 1.65; color: #292929; overflow-wrap: anywhere; font-feature-settings: normal; letter-spacing: .02em; }
 .studio-track__year { font-size: 16px; line-height: 1.6; letter-spacing: .02em; }

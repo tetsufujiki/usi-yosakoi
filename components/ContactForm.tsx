@@ -316,7 +316,6 @@ export function ContactForm() {
               ? "送信中です"
               : "制作希望の内容を送る"}
           </span>
-          <span aria-hidden="true">→</span>
         </button>
         <div
           className="contact-form__status"

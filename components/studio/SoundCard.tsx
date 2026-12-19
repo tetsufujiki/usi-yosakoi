@@ -49,7 +49,7 @@ export function SoundCard({ work, queueIds, compact = false }: { work: StageWork
         <span className="studio-work__listen" aria-hidden="true">{work.youtubeId ? "▶ 聴く" : "映像なし"}</span>
       </span>
       <span className="studio-work__caption">
-        <span className="studio-work__year">{work.yearLabel}<span aria-hidden="true"> ↗</span></span>
+        <span className="studio-work__year">{work.yearLabel}</span>
         <span className="studio-work__team">{work.teamName}</span>
         <span ref={titleRef} className="studio-work__title">{title}</span>
       </span>

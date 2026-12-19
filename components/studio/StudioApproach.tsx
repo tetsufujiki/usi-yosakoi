@@ -12,13 +12,13 @@ export function StudioApproach() {
       <article><span>02</span><h3>演舞の流れを、つくる。</h3><p>リズム、音色、メロディーなど、曲の出発点はすべて異なります。その演舞にふさわしい展開を探りながら、編曲、レコーディングへと進み、ひとつの作品として仕上げていきます。</p></article>
       <article><span>03</span><h3>最後の響きまで、向き合う。</h3><p>ミックス、マスタリングとさらに音を磨いていく工程。会場や地方車の再生環境も考え、演舞を支える音へ整えていきます。</p></article>
     </div>
-    <Link className="studio-editorial-link" href="/process">制作の進め方・よくいただく質問 <span aria-hidden="true">↗</span></Link>
+    <Link className="studio-editorial-link" href="/process">制作の進め方・よくいただく質問</Link>
   </section>;
 }
 
 export function StudioInvitation() {
   return <section className="studio-invitation" aria-labelledby="studio-invitation-title">
     <div><p className="studio-section-label">制作の相談</p><h2 id="studio-invitation-title">次の演舞のことを、<br />聞かせてください。</h2></div>
-    <div><p>年間の制作予定は、継続してご依頼いただいているチームを中心に組んでいます。新たなご相談は、制作時期や内容を伺い、調整ができる場合に進めています。</p><Link className="studio-editorial-link" href="/contact">制作について相談する <span aria-hidden="true">↗</span></Link></div>
+    <div><p>年間の制作予定は、継続してご依頼いただいているチームを中心に組んでいます。新たなご相談は、制作時期や内容を伺い、調整ができる場合に進めています。</p><Link className="studio-editorial-link" href="/contact">制作について相談する</Link></div>
   </section>;
 }

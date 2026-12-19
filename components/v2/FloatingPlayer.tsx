@@ -1,5 +1,6 @@
 "use client";
 
+import { DirectionArrow } from "@/components/DirectionArrow";
 import {
   useEffect,
   useId,
@@ -129,7 +130,7 @@ export function FloatingPlayer({
               type="button"
               onClick={() => onStep(-1)}
             >
-              <span aria-hidden="true">←</span>
+              <span aria-hidden="true"><DirectionArrow direction="left" /></span>
               前の作品
             </button>
             <a
@@ -138,7 +139,7 @@ export function FloatingPlayer({
               target="_blank"
               rel="noreferrer"
             >
-              YouTubeで見る <span aria-hidden="true">↗</span>
+              YouTubeで見る
             </a>
             <button
               className="v2-player__step"
@@ -146,7 +147,7 @@ export function FloatingPlayer({
               onClick={() => onStep(1)}
             >
               次の作品
-              <span aria-hidden="true">→</span>
+              <span aria-hidden="true"><DirectionArrow direction="right" /></span>
             </button>
           </div>
         </div>

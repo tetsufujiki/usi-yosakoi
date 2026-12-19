@@ -1,5 +1,6 @@
 "use client";
 
+import { DirectionArrow } from "@/components/DirectionArrow";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { FilterRail, type RailOption } from "@/components/studio/FilterRail";
 import { SoundCard } from "@/components/studio/SoundCard";
@@ -165,10 +166,10 @@ export function ArchiveBrowser({ archive, initialYear, initialTeam = "all", init
         </div> : <ul className={`studio-work-grid ${selectedTeam ? "studio-work-grid--tracks" : ""}`} aria-label="絞り込んだ作品">
           {visibleWorks.map((work) => <li key={work.id}><SoundCard work={work} queueIds={queueIds} compact={Boolean(selectedTeam)} /></li>)}
         </ul>}
-        {matched.length > visibleLimit ? <button type="button" className="archive-more" onClick={() => setFilters((current) => ({ ...current, limit: current.limit + PAGE_SIZE }))}>続きを見る <span>{Math.min(filters.limit, matched.length)} / {matched.length}</span><span aria-hidden="true">↓</span></button> : null}
+        {matched.length > visibleLimit ? <button type="button" className="archive-more" onClick={() => setFilters((current) => ({ ...current, limit: current.limit + PAGE_SIZE }))}>続きを見る <span>{Math.min(filters.limit, matched.length)} / {matched.length}</span><span aria-hidden="true"><DirectionArrow direction="down" /></span></button> : null}
       </> : <div className="archive-empty" role="status">
         <p>{filters.query ? "条件に合う作品が見つかりませんでした。" : `${filters.year}年の「${teamLabel}」の作品はありません。`}</p>
-        <div>{filters.query ? <button className="archive-empty__primary" type="button" onClick={() => setFilters((current) => ({ ...current, query: "", limit: PAGE_SIZE }))}>検索語をクリア →</button> : <button className="archive-empty__primary" type="button" onClick={() => selectTeam("all")}>チームを解除して、{filters.year}年を見る →</button>}<button type="button" onClick={() => selectYear("all")}>このチームの全年度を見る →</button></div>
+        <div>{filters.query ? <button className="archive-empty__primary" type="button" onClick={() => setFilters((current) => ({ ...current, query: "", limit: PAGE_SIZE }))}>検索語をクリア</button> : <button className="archive-empty__primary" type="button" onClick={() => selectTeam("all")}>チームを解除して、{filters.year}年を見る</button>}<button type="button" onClick={() => selectYear("all")}>このチームの全年度を見る</button></div>
       </div>}
     </>
   );

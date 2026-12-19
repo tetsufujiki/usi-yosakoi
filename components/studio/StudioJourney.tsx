@@ -1,5 +1,6 @@
 "use client";
 
+import { DirectionArrow } from "@/components/DirectionArrow";
 import Image from "next/image";
 import { TeamMark } from "@/components/TeamMark";
 import { PerformanceCard } from "@/components/studio/PerformanceCard";
@@ -47,6 +48,6 @@ export function StudioJourney({ film, selected, works }: { film: StageWork; sele
       </div>
     </div>
     <div id="kokushi-films" className="studio-journey__works"><h3>演舞映像でたどる、4作品</h3><ul className="performance-grid" aria-label="國士舞双の演舞映像">{selected.map((work) => <li key={work.id}><PerformanceCard work={work} queueIds={queue} /></li>)}</ul></div>
-    <div className="studio-journey__return"><button type="button" onClick={() => browseStudioArchive("kokushi")}>國士舞双の全{works.length}作品を聴く <span aria-hidden="true">↑</span></button><button type="button" onClick={() => browseStudioArchive()}>ほかのチームの作品へ <span aria-hidden="true">↑</span></button></div>
+    <div className="studio-journey__return"><button type="button" onClick={() => browseStudioArchive("kokushi")}>國士舞双の全{works.length}作品を聴く <span aria-hidden="true"><DirectionArrow direction="up" /></span></button><button type="button" onClick={() => browseStudioArchive()}>ほかのチームの作品へ <span aria-hidden="true"><DirectionArrow direction="up" /></span></button></div>
   </section>;
 }

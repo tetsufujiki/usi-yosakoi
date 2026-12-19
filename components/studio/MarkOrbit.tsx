@@ -1,5 +1,6 @@
 "use client";
 
+import { DirectionArrow } from "@/components/DirectionArrow";
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { TeamMark } from "@/components/TeamMark";
 import { usePlayer } from "@/components/v2/PlayerProvider";
@@ -258,9 +259,9 @@ function OrbitStage({ works, background = false, activeId, open }: {
       </div>
       {background ? <div className="mark-orbit__background-control"><button type="button" onClick={() => setPaused((current) => !current)} aria-pressed={paused} aria-label={paused ? "背景の動きを再開" : "背景の動きを止める"}><span aria-hidden="true">{paused ? "▶" : "Ⅱ"}</span> {paused ? "背景を動かす" : "背景を止める"}</button></div> : <div className="mark-orbit__bottomline">
         <div className="mark-orbit__controls">
-          <button type="button" onClick={() => moveBy(-1)} aria-label="前のチームへ">←</button>
+          <button type="button" onClick={() => moveBy(-1)} aria-label="前のチームへ"><DirectionArrow direction="left" /></button>
           <button type="button" onClick={() => { motionRef.current.velocity = 0; motionRef.current.target = null; setPaused(!paused); }} aria-pressed={paused} aria-label={paused ? "自動回転を再開" : "自動回転を停止"}>{paused ? "▶" : "Ⅱ"}</button>
-          <button type="button" onClick={() => moveBy(1)} aria-label="次のチームへ">→</button>
+          <button type="button" onClick={() => moveBy(1)} aria-label="次のチームへ"><DirectionArrow direction="right" /></button>
         </div>
       </div>}
     </div>

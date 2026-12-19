@@ -71,7 +71,7 @@ export default function ProcessPage() {
       <p className="studio-section-label">制作について</p>
       <h1 id="process-page-title">演舞のために、<br />音楽をつくる。</h1>
       <p>テーマ、構成、踊り子の声。チームとの対話を出発点に、作編曲から収録、ミックス・マスタリングまで、一つの演舞に向き合います。</p>
-      <Link className="studio-editorial-link" href="/#works">実際の作品を聴く <span aria-hidden="true">↑</span></Link>
+      <Link className="studio-editorial-link" href="/#works">実際の作品を聴く</Link>
       </div>
     </section>
     <section className="studio-document-section" aria-labelledby="process-title">
@@ -83,7 +83,7 @@ export default function ProcessPage() {
       <h2 id="finishing-title">届く音に、仕上げる。</h2>
       <p className="studio-finishing__lead">作編曲した音楽を、演舞で力を発揮する音源へ。踊り子と会場に届く音を考え、最後の余韻に至るまで徹底して磨き上げます。</p>
       <div className="studio-finishing__processes">{finishingProcesses.map(item => <article key={item.title}><h3>{item.title}</h3><p>{item.copy}</p></article>)}</div>
-      <a className="studio-editorial-link studio-finishing__studio-link" href={studioUrl}>制作スタジオの紹介 <span aria-hidden="true">↗</span></a>
+      <a className="studio-editorial-link studio-finishing__studio-link" href={studioUrl}>制作スタジオの紹介</a>
     </section>
     <section className="studio-document-section studio-faq" aria-labelledby="faq-title"><h2 id="faq-title">よくいただく質問</h2>{faqs.map((faq,index)=><details key={faq.question}><summary><span>{String(index+1).padStart(2,"0")}</span>{faq.question}<i aria-hidden="true">＋</i></summary><p>{faq.answer}</p></details>)}</section>
     <StudioInvitation />

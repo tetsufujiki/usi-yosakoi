@@ -1,5 +1,6 @@
 "use client";
 
+import { DirectionArrow } from "@/components/DirectionArrow";
 import { useCallback, useEffect, useId, useRef, type CSSProperties, type PointerEvent } from "react";
 import type { TeamMarkAsset } from "@/lib/team-marks";
 
@@ -181,8 +182,8 @@ export function FilterRail({ label, kind, options, value, onChange }: {
           </button>)}
         </div>
         <div className="filter-row__arrows">
-          <button type="button" aria-label={`${label}を前へ`} onClick={() => move(-1)}>←</button>
-          <button type="button" aria-label={`${label}を次へ`} onClick={() => move(1)}>→</button>
+          <button type="button" aria-label={`${label}を前へ`} onClick={() => move(-1)}><DirectionArrow direction="left" /></button>
+          <button type="button" aria-label={`${label}を次へ`} onClick={() => move(1)}><DirectionArrow direction="right" /></button>
         </div>
       </div>
     </div>
