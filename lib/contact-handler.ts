@@ -28,6 +28,7 @@ type ContactPayload = {
   message: string;
   notes: string;
   website: string;
+  elapsedMs?: unknown;
   startedAt: number;
   turnstileToken: string;
 };
@@ -53,6 +54,7 @@ function parsePayload(value: unknown): ContactPayload | null {
     message: stringValue(body.message),
     notes: stringValue(body.notes),
     website: stringValue(body.website),
+    elapsedMs: body.elapsedMs,
     startedAt:
       typeof body.startedAt === "number" ? body.startedAt : Number.NaN,
   };
@@ -212,11 +214,15 @@ export async function contact(request: Request, env: Record<string,string|undefi
   if (!payload) return json({ ok: false }, 400);
 
   const now = Date.now();
+  // Older open forms only report the start time.
+  const elapsed = payload.elapsedMs === undefined ? now - payload.startedAt : payload.elapsedMs;
   if (
     payload.website ||
     !Number.isFinite(payload.startedAt) ||
     payload.startedAt <= 0 ||
-    now - payload.startedAt < MINIMUM_COMPLETION_MS
+    typeof elapsed !== "number" ||
+    !Number.isFinite(elapsed) ||
+    elapsed < MINIMUM_COMPLETION_MS
   ) {
     return json({ ok: false }, 400);
   }
@@ -255,12 +261,14 @@ export async function contact(request: Request, env: Record<string,string|undefi
       subject: "【United Studio お問い合わせ】",
     text,
   }, undefined, env.CONTACT_GUARD_MODE ?? "notify");
-  if (subject === null) return json({ ok: true });
+  if (subject === null) return json({ ok: false }, 503);
 
   let response: Response;
   try {
     response = await send("https://api.resend.com/emails", {
       method: "POST",
+      redirect: "manual",
+      signal: AbortSignal.timeout(10000),
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
@@ -278,8 +286,9 @@ export async function contact(request: Request, env: Record<string,string|undefi
     return json({ ok: false }, 502);
   }
 
-  if (!response.ok) {
-    console.error("[contact] Resend rejected the email request.", {
+  const receipt = response.ok ? await response.json().catch(() => null) : null;
+  if (typeof receipt?.id !== "string" || !receipt.id.trim()) {
+    console.error("[contact] Resend acceptance not confirmed.", {
       status: response.status,
     });
     return json({ ok: false }, 502);

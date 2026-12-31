@@ -1,5 +1,6 @@
 "use client";
 
+import { confirmContact } from "@/lib/contact-receipt";
 import { useEffect, useRef, useState } from "react";
 import { TurnstileWidget } from "@/components/TurnstileWidget";
 import type { FormEvent } from "react";
@@ -24,6 +25,7 @@ export function ContactForm() {
   const [turnstileToken, setTurnstileToken] = useState("");
   const [turnstileReset, setTurnstileReset] = useState(0);
   const [submissionMessage, setSubmissionMessage] = useState("");
+  const startedTimer = useRef(0);
   const startedAtRef = useRef(0);
   const successDialogRef = useRef<HTMLDialogElement>(null);
 
@@ -32,6 +34,7 @@ export function ContactForm() {
   }, [status]);
 
   useEffect(() => {
+    startedTimer.current = performance.now();
     startedAtRef.current = Date.now();
   }, []);
 
@@ -105,6 +108,7 @@ export function ContactForm() {
 
     try {
       const response = await fetch("/api/contact", {
+        signal: AbortSignal.timeout?.(30000),
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -120,6 +124,7 @@ export function ContactForm() {
           notes,
           website,
           startedAt: startedAtRef.current,
+          elapsedMs: Math.floor(performance.now() - startedTimer.current),
           turnstileToken,
         }),
       });
@@ -130,7 +135,9 @@ export function ContactForm() {
         code?: string;
       } | null;
 
-      if (!response.ok || !result?.ok) {
+      if (!confirmContact(response, result)) {
+        if (response.status === 429) setSubmissionMessage("送信が一時的に制限されています。この画面のまま10分ほど待ってから、もう一度送信してください。");
+        if (response.status === 400) setSubmissionMessage("数秒待ってから、もう一度送信してください。");
         if (result?.code === "verification_failed") setSubmissionMessage("認証を再確認して、もう一度送信してください。");
         if (result?.code === "verification_unavailable") setSubmissionMessage("現在認証を確認できません。時間をおいて再度お試しください。");
         if (result?.fieldErrors) setErrors(result.fieldErrors);
@@ -139,12 +146,16 @@ export function ContactForm() {
       }
 
       form.reset();
+      startedTimer.current = performance.now();
       startedAtRef.current = Date.now();
       setErrors({});
       setStatus("success");
     } catch {
       setStatus("error");
     } finally {
+      // Clear only the hidden field if autofill populated it.
+      const trap = form.elements.namedItem("website");
+      if (trap instanceof HTMLInputElement) trap.value = "";
       setTurnstileToken("");
       setTurnstileReset((value) => value + 1);
     }
@@ -324,8 +335,8 @@ export function ContactForm() {
         >
           {status === "error" ? (
             <div className="contact-form__message" role="alert">
-              <p>送信できませんでした。</p>
-              <p>{submissionMessage || "時間をおいて、もう一度お試しください。"}</p>
+              <p>受付を確認できませんでした。</p>
+              <p>{submissionMessage || "入力内容は残っています。時間をおいて、もう一度お試しください。"}</p>
             </div>
           ) : null}
         </div>
