@@ -51,6 +51,6 @@ buildは検証済みのWebpackを明示使用します。公開にはNext.jsサ�
 
 受領ソースの設定を維持：正式ページはindex/follow、確認ページはnoindex。本番canonicalは `https://yosakoi.united-studio.com`。既存GA4は本番ホスト・本番環境だけを対象にする既存方針です。計測方針スクリプトはRootLayoutに配置し、警告を解消しました。
 
-旧 `/yosakoi-matsuri` の切り替えは対象外。Vercelへの送信・本番昇格・Gitへのcommit/pushは未実施です。
+旧 `/yosakoi-matsuri` の切り替えは対象外。現行の公開と復旧は [Cloudflare 配信手順](delivery/README.md) に従います。
 
-公開直前の状態と残る作業は [RELEASE_READY.md](RELEASE_READY.md) を参照してください。古いプロジェクト文書の「8件のみ」「全ページnoindex」「独立アーカイブ」という記述より、この現行仕様を優先します。
+[RELEASE_READY.md](RELEASE_READY.md) は移行前の記録です。古いプロジェクト文書の「8件のみ」「全ページnoindex」「独立アーカイブ」という記述より、この現行仕様を優先します。
