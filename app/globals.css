@@ -3483,6 +3483,15 @@ body:has(.archive-player-modal) {
   background: linear-gradient(135deg, rgba(217, 47, 61, 0.2), transparent 58%), var(--color-night); color: var(--color-cream);
 }
 .contact-form__submit > p { max-width: 48rem; color: rgba(255, 246, 226, 0.84); font-size: 0.8rem; line-height: 1.85; }
+.contact-form__privacy {
+  display: block;
+  width: fit-content;
+  margin-top: 0.25rem;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
 .contact-form__submit button { border-color: var(--color-sun); background: var(--color-sun); color: var(--color-night); }
 .contact-form__submit button:hover:not(:disabled), .contact-form__submit button:focus-visible { border-color: var(--color-cream); background: var(--color-cream); color: var(--color-night); outline: 3px solid rgba(240, 173, 61, 0.42); outline-offset: 3px; }
 .contact-form__submit .contact-form__status p { color: rgba(255, 246, 226, 0.82); }

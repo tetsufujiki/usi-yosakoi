@@ -320,6 +320,17 @@ export function ContactForm() {
           回答を控えさせていただく場合がございます。
         </p>
         <p>営業・勧誘・広告宣伝を目的とした本フォームのご利用は固くお断りいたします。</p>
+        <p>
+          ご入力いただいた情報は、ご相談への回答と必要なご連絡に使用します。
+          <a
+            href="https://united-studio.com/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="contact-form__privacy"
+          >
+            プライバシーポリシー（新しいタブで開きます）
+          </a>
+        </p>
         <TurnstileWidget onTokenChange={setTurnstileToken} resetSignal={turnstileReset} />
         <button type="submit" disabled={status === "submitting" || !turnstileToken}>
           <span className="contact-form__submit-label">

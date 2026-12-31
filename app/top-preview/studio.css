@@ -298,6 +298,7 @@ body:has(.studio)::before { content: none; }
 .studio .contact-field [aria-invalid="true"] { border-color: #b51319; background: #fff; }
 .studio .contact-field > small { color: #b51319; font-size: 12px; }
 .studio .contact-form__submit { background: none; border-top: 1px solid #aaa; padding: 25px 0 0; margin-top: 30px; }
+.studio .contact-turnstile [role="alert"] { color: #8a2331; }
 .studio .contact-form__submit > p, .studio .contact-form__status p { color: #444; font-size: 13px; line-height: 1.9; }
 .studio .contact-form__submit button { justify-content: center; color: #fff; background: #111; border: 1px solid #111; border-radius: 0; padding: 15px 22px; width: 100%; font-size: 15px; margin-top: 22px; }
 .studio .contact-form__submit button:hover:not(:disabled) { color: #fff; background: #333; border-color: #333; }
